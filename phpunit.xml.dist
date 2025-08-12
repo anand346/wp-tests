@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<phpunit
+    bootstrap="bootstrap.php"
+    backupGlobals="false"
+    colors="true"
+    convertErrorsToExceptions="true"
+    convertNoticesToExceptions="true"
+    convertWarningsToExceptions="true"
+    stopOnFailure="false"
+    verbose="true">
+
+    <php>
+        <env name="WP_TESTS_DIR" value="/Users/anand346/Local Sites/testing-2/app/public/tests/phpunit" />
+    </php>
+
+    <testsuites>
+        <testsuite name="InspirePress Theme">
+            <directory prefix="test-" suffix=".php">./</directory>
+        </testsuite>
+    </testsuites>
+
+    <filter>
+        <whitelist>
+            <directory suffix=".php">../</directory>
+            <exclude>
+                <directory suffix=".php">../tests/</directory>
+                <directory suffix=".php">../vendor/</directory>
+            </exclude>
+        </whitelist>
+    </filter>
+
+    <logging>
+        <log type="coverage-html" target="coverage/"/>
+    </logging>
+</phpunit>
